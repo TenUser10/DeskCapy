@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DeskCapy - Download</title>
+  <title>DeskCapy</title>
   <style>
     body {
       font-family: Arial, Helvetica, sans-serif;
@@ -234,75 +234,4 @@ class CapybaraPet(QWidget):
             self.facing = 1
             self.render_current_frame()
         elif new_x > self.screen_width - self.width():
-            new_x = self.screen_width - self.width()
-            self.direction = -1
-            self.facing = -1
-            self.render_current_frame()
-
-        self.move(new_x, self.y())
-
-    def mousePressEvent(self, event):
-        if event.button() == Qt.LeftButton:
-            self.dragging = True
-            self.offset = event.pos()
-        elif event.button() == Qt.RightButton:
-            self.show_context_menu(event.globalPos())
-
-    def mouseMoveEvent(self, event):
-        if self.dragging:
-            self.move(self.mapToParent(event.pos() - self.offset))
-
-    def mouseReleaseEvent(self, event):
-        if event.button() == Qt.LeftButton:
-            self.dragging = False
-
-    def show_context_menu(self, pos):
-        menu = QMenu(self)
-
-        walk_action = QAction("Toggle Walk", self)
-        walk_action.setCheckable(True)
-        walk_action.setChecked(self.is_walking)
-        walk_action.triggered.connect(self.toggle_walk)
-        menu.addAction(walk_action)
-
-        startup_action = QAction("Start with Windows", self)
-        startup_action.setCheckable(True)
-        startup_action.setChecked(is_autostart_enabled())
-        startup_action.triggered.connect(self.toggle_autostart)
-        menu.addAction(startup_action)
-
-        quit_action = QAction("Quit", self)
-        quit_action.triggered.connect(QApplication.instance().quit)
-        menu.addAction(quit_action)
-
-        menu.exec_(pos)
-
-    def toggle_walk(self):
-        self.is_walking = not self.is_walking
-
-    def toggle_autostart(self, checked):
-        set_autostart(checked)
-
-
-if __name__ == "__main__":
-    app = QApplication(sys.argv)
-    pet = CapybaraPet(pet_size=240)
-    pet.show()
-    sys.exit(app.exec_())
-`;
-
-    document.getElementById("downloadBtn").addEventListener("click", function () {
-      const blob = new Blob([pythonSource], { type: "text/x-python;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "capybara.py";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      document.getElementById("statusText").textContent = "Downloaded capybara.py";
-    });
-  </script>
-</body>
-</html>
+            new_x = self

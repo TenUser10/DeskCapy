@@ -1,4 +1,4 @@
-#DeskCapy
+# DeskCapy
 
 A lightweight transparent desktop pet built with Python, PyQt5, and Pillow.
 
